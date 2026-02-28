@@ -7,3 +7,4 @@
 ## SavedVariables: OCBInstantCastDB
 
 OCB_InstantCast.lua
+OCB_InstantCast_Options.lua
