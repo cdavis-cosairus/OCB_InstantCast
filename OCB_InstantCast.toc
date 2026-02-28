@@ -1,0 +1,9 @@
+## Interface: 120001, 120000
+## Title: OCB Instant Cast
+## Notes: Activates OpulentCastingBars for instant-cast spells, with per-school theming and GCD bar.
+## Author: OCB_InstantCast
+## Version: 1.0.0
+## Dependencies: OpulentCastingBars
+## SavedVariables: OCBInstantCastDB
+
+OCB_InstantCast.lua
