@@ -92,6 +92,9 @@ function OCBInstantCast.Reset()
         OCBInstantCastDB.overrides[id] = { base = v.base }
     end
     DB = OCBInstantCastDB
+    if SCB and SCB.Profiles and SCB.Profiles.SaveCurrent then
+        SCB.Profiles:SaveCurrent()
+    end
     print("|cff00CCFFOpulent Casting Bars|r — Instant Cast settings reset to defaults.")
 end
 

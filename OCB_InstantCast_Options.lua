@@ -99,12 +99,14 @@ local function BuildPanel()
     local enableCb = MakeCheck(panel, "Enable instant cast bar", yOf, OCBInstantCastDB.enabled)
     enableCb:SetScript("OnClick", function(self)
         OCBInstantCastDB.enabled = self:GetChecked()
+        if SCB and SCB.Profiles then SCB.Profiles:SaveCurrent() end
     end)
     panel.enableCb = enableCb ; yOf = yOf - 30
 
     local mountCb = MakeCheck(panel, "Disable while mounted", yOf, OCBInstantCastDB.disableWhileMounted)
     mountCb:SetScript("OnClick", function(self)
         OCBInstantCastDB.disableWhileMounted = self:GetChecked()
+        if SCB and SCB.Profiles then SCB.Profiles:SaveCurrent() end
     end)
     panel.mountCb = mountCb ; yOf = yOf - 30
 
@@ -112,6 +114,7 @@ local function BuildPanel()
                                 OCBInstantCastDB.disableWhileDruidFlightForm)
     flightCb:SetScript("OnClick", function(self)
         OCBInstantCastDB.disableWhileDruidFlightForm = self:GetChecked()
+        if SCB and SCB.Profiles then SCB.Profiles:SaveCurrent() end
     end)
     panel.flightCb = flightCb ; yOf = yOf - 40
 
@@ -189,6 +192,7 @@ local function BuildPanel()
             local sid = spellID
             remBtn:SetScript("OnClick", function()
                 OCBInstantCastDB.overrides[sid] = nil
+                if SCB and SCB.Profiles then SCB.Profiles:SaveCurrent() end
                 RefreshICList()
             end)
             rowFrames[#rowFrames+1] = row
@@ -201,6 +205,7 @@ local function BuildPanel()
         local sid = tonumber(idBox:GetText())
         if not sid then return end
         OCBInstantCastDB.overrides[sid] = { base = tonumber(gcdKey) }
+        if SCB and SCB.Profiles then SCB.Profiles:SaveCurrent() end
         idBox:SetText("") ; idFoundLbl:SetText("") ; RefreshICList()
     end)
 
